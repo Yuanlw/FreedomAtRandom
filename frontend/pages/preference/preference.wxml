@@ -1,0 +1,68 @@
+<view class="container">
+  <!-- 初始问卷 -->
+  <view class="questionnaire-section" wx:if="{{!hasCompletedQuestionnaire}}">
+    <view class="section-title">初始问卷</view>
+    <view class="question-item">
+      <text class="question">1. 你最讨厌的食物类型是？</text>
+      <checkbox-group class="checkbox-group" bindchange="onDislikeChange">
+        <label class="checkbox-label" wx:for="{{foodTypes}}" wx:key="id">
+          <checkbox value="{{item.id}}" checked="{{item.checked}}">{{item.name}}</checkbox>
+        </label>
+      </checkbox-group>
+    </view>
+    
+    <view class="question-item">
+      <text class="question">2. 你最喜欢的食物类型是？</text>
+      <checkbox-group class="checkbox-group" bindchange="onPreferenceChange">
+        <label class="checkbox-label" wx:for="{{foodTypes}}" wx:key="id">
+          <checkbox value="{{item.id}}" checked="{{item.checked}}">{{item.name}}</checkbox>
+        </label>
+      </checkbox-group>
+    </view>
+    
+    <view class="question-item">
+      <text class="question">3. 你的预算范围是？</text>
+      <radio-group class="radio-group" bindchange="onBudgetChange">
+        <label class="radio-label" wx:for="{{budgetRanges}}" wx:key="id">
+          <radio value="{{item.id}}" checked="{{item.checked}}">{{item.name}}</radio>
+        </label>
+      </radio-group>
+    </view>
+    
+    <button class="submit-btn" bindtap="submitQuestionnaire">完成问卷</button>
+  </view>
+
+  <!-- 偏好设置 -->
+  <view class="preference-section" wx:else>
+    <view class="section-title">个人偏好设置</view>
+    
+    <view class="preference-item">
+      <text class="preference-title">食物禁忌</text>
+      <checkbox-group class="checkbox-group" bindchange="onDislikeChange">
+        <label class="checkbox-label" wx:for="{{foodTypes}}" wx:key="id">
+          <checkbox value="{{item.id}}" checked="{{item.checked}}">{{item.name}}</checkbox>
+        </label>
+      </checkbox-group>
+    </view>
+    
+    <view class="preference-item">
+      <text class="preference-title">食物偏好</text>
+      <checkbox-group class="checkbox-group" bindchange="onPreferenceChange">
+        <label class="checkbox-label" wx:for="{{foodTypes}}" wx:key="id">
+          <checkbox value="{{item.id}}" checked="{{item.checked}}">{{item.name}}</checkbox>
+        </label>
+      </checkbox-group>
+    </view>
+    
+    <view class="preference-item">
+      <text class="preference-title">预算范围</text>
+      <radio-group class="radio-group" bindchange="onBudgetChange">
+        <label class="radio-label" wx:for="{{budgetRanges}}" wx:key="id">
+          <radio value="{{item.id}}" checked="{{item.checked}}">{{item.name}}</radio>
+        </label>
+      </radio-group>
+    </view>
+    
+    <button class="save-btn" bindtap="savePreferences">保存设置</button>
+  </view>
+</view> 

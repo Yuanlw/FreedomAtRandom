@@ -1,0 +1,50 @@
+<view class="container">
+  <view class="restaurant-info">
+    <image class="restaurant-image" src="{{history.restaurantImage}}" mode="aspectFill"></image>
+    <view class="restaurant-detail">
+      <text class="restaurant-name">{{history.restaurantName}}</text>
+      <view class="restaurant-meta">
+        <text class="price">¥{{history.price}}/人</text>
+        <text class="distance">{{history.distance}}km</text>
+        <text class="rating">{{history.rating}}分</text>
+      </view>
+      <view class="restaurant-tags">
+        <text class="tag" wx:for="{{history.tags}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="decision-info">
+    <view class="info-item">
+      <text class="label">决策时间</text>
+      <text class="value">{{history.decisionTime}}</text>
+    </view>
+    <view class="info-item">
+      <text class="label">决策类型</text>
+      <text class="value">{{history.decisionType}}</text>
+    </view>
+    <view class="info-item">
+      <text class="label">决策得分</text>
+      <text class="value">{{history.score}}</text>
+    </view>
+    <view class="info-item">
+      <text class="label">参与人数</text>
+      <text class="value">{{history.participants}}人</text>
+    </view>
+  </view>
+
+  <view class="preference-info">
+    <view class="section-title">偏好匹配</view>
+    <view class="preference-list">
+      <view class="preference-item" wx:for="{{history.matchedPreferences}}" wx:key="name">
+        <text class="preference-name">{{item.name}}</text>
+        <text class="preference-weight">权重: {{item.weight}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="action-section">
+    <button class="action-button map" bindtap="openMap">查看地图</button>
+    <button class="action-button share" open-type="share">分享给朋友</button>
+  </view>
+</view> 

@@ -1,0 +1,37 @@
+<view class="container">
+  <!-- 状态栏 -->
+  <view class="status-bar">
+    <view class="location-info" bindtap="chooseLocation">
+      <image class="location-icon" src="/assets/icons/location.png" mode="aspectFit"></image>
+      <text class="location-text">{{location ? location.address || '正在获取位置...' : '请选择位置'}}</text>
+    </view>
+    <view class="weather-info" wx:if="{{weather}}">
+      <text>{{weather.text}} {{weather.temperature}}°C</text>
+    </view>
+  </view>
+
+  <!-- 模式选择 -->
+  <view class="mode-selection">
+    <view class="mode-card" wx:for="{{modes}}" wx:key="id" bindtap="selectMode" data-id="{{item.id}}">
+      <image class="mode-icon" src="{{item.icon}}" mode="aspectFit"></image>
+      <view class="mode-info">
+        <view class="mode-name">{{item.name}}</view>
+        <view class="mode-desc">{{item.description}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 偏好设置入口 -->
+  <view class="preference-entry" bindtap="goToPreferences">
+    <image class="preference-icon" src="/assets/icons/settings.png" mode="aspectFit"></image>
+    <text>偏好设置</text>
+  </view>
+
+  <!-- 加载动画 -->
+  <view class="loading" wx:if="{{loading}}">
+    <view class="dot"></view>
+    <view class="dot"></view>
+    <view class="dot"></view>
+  </view>
+</view> 
+</view> 

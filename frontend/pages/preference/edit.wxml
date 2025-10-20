@@ -1,0 +1,28 @@
+<view class="container">
+  <view class="form-section">
+    <view class="form-item">
+      <text class="label">名称</text>
+      <input class="input" type="text" placeholder="请输入名称" value="{{name}}" bindinput="onNameInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="label">权重</text>
+      <slider class="slider" min="1" max="5" step="1" value="{{weight}}" bindchange="onWeightChange" show-value />
+    </view>
+
+    <view class="form-item">
+      <text class="label">描述</text>
+      <textarea class="textarea" placeholder="请输入描述" value="{{description}}" bindinput="onDescriptionInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="label">状态</text>
+      <switch checked="{{enabled}}" bindchange="onEnabledChange" />
+    </view>
+  </view>
+
+  <view class="button-section">
+    <button class="save-button" bindtap="savePreference">保存</button>
+    <button class="delete-button" wx:if="{{id}}" bindtap="deletePreference">删除</button>
+  </view>
+</view> 

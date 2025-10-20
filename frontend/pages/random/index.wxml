@@ -1,0 +1,60 @@
+<!--pages/random/index.wxml-->
+<view class="container">
+  <!-- 顶部状态栏 -->
+  <view class="status-bar">
+    <view class="location-info" bindtap="chooseLocation">
+      <image class="location-icon" src="/assets/icons/location.png" mode="aspectFit"></image>
+      <text class="location-text">{{location?.address || '正在获取位置...'}}</text>
+    </view>
+  </view>
+
+  <!-- 转盘区域 -->
+  <view class="wheel-container">
+    <view class="wheel" style="transform: rotate({{wheelRotation}}deg)">
+      <view class="wheel-item" wx:for="{{restaurants}}" wx:key="id" style="transform: rotate({{item.angle}}deg)">
+        <image class="restaurant-image" src="{{item.image}}" mode="aspectFit"></image>
+        <text class="restaurant-name">{{item.name}}</text>
+      </view>
+    </view>
+    <view class="wheel-pointer"></view>
+  </view>
+
+  <!-- 控制按钮 -->
+  <view class="control-buttons">
+    <button class="btn spin-btn" bindtap="spinWheel" disabled="{{isSpinning}}">
+      <text>{{isSpinning ? '转动中...' : '开始转动'}}</text>
+    </button>
+    <button class="btn refresh-btn" bindtap="refreshRestaurants">
+      <text>换一批餐厅</text>
+    </button>
+  </view>
+
+  <!-- 结果展示 -->
+  <view class="result-container" wx:if="{{selectedRestaurant}}">
+    <view class="result-card">
+      <image class="result-image" src="{{selectedRestaurant.image}}" mode="aspectFit"></image>
+      <view class="result-info">
+        <text class="result-name">{{selectedRestaurant.name}}</text>
+        <text class="result-desc">{{selectedRestaurant.description}}</text>
+        <view class="result-tags">
+          <text class="tag" wx:for="{{selectedRestaurant.tags}}" wx:key="*this">{{item}}</text>
+        </view>
+        <view class="result-actions">
+          <button class="btn action-btn" bindtap="goToMap">
+            <text>去这里</text>
+          </button>
+          <button class="btn action-btn" bindtap="shareResult">
+            <text>分享</text>
+          </button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <view class="dot"></view>
+    <view class="dot"></view>
+    <view class="dot"></view>
+  </view>
+</view> 

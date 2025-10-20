@@ -1,0 +1,47 @@
+# Core dependencies
+fastapi==0.104.1
+uvicorn==0.24.0
+python-dotenv==1.0.0
+pydantic==2.4.2
+sqlalchemy==2.0.23
+alembic==1.12.1
+psycopg2-binary==2.9.9
+
+# Authentication and security
+python-jose==3.3.0
+passlib==1.7.4
+bcrypt==4.0.1
+
+# Location and mapping
+geopy==2.4.0
+requests==2.31.0
+
+# Testing
+pytest==7.4.3
+httpx==0.25.1
+
+# Development tools
+black==23.11.0
+isort==5.12.0
+flake8==6.1.0
+
+# CORS
+python-multipart==0.0.6
+
+# Flask dependencies
+Flask==2.0.1
+Werkzeug==2.0.1
+pycryptodome==3.10.1
+Flask-SQLAlchemy==2.5.1
+Flask-Migrate==3.1.0
+Flask-Babel==2.0.0
+Pillow==8.3.2
+
+# 爬虫相关依赖
+beautifulsoup4>=4.12.2
+fake-useragent>=1.4.0
+lxml>=4.9.3
+
+# 数据处理
+pandas>=2.1.3
+numpy>=1.26.2

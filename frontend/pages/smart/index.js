@@ -1,0 +1,200 @@
+const app = getApp()
+
+Page({
+  data: {
+    location: null,
+    availableTags: [
+      '中餐', '西餐', '日料', '韩餐', '火锅', '烧烤', 
+      '快餐', '甜品', '咖啡', '酒吧', '素食', '海鲜'
+    ],
+    selectedTags: [],
+    priceRange: [0, 200],
+    restaurants: [],
+    currentIndex: 0,
+    selectedRestaurant: null,
+    loading: false
+  },
+
+  onLoad() {
+    this.getLocation()
+    this.loadRestaurants()
+  },
+
+  getLocation() {
+    wx.getLocation({
+      type: 'gcj02',
+      success: (res) => {
+        this.setData({
+          location: {
+            latitude: res.latitude,
+            longitude: res.longitude
+          }
+        })
+        this.getLocationInfo(res.latitude, res.longitude)
+      },
+      fail: (err) => {
+        console.error('获取位置失败:', err)
+        wx.showToast({
+          title: '获取位置失败',
+          icon: 'none'
+        })
+      }
+    })
+  },
+
+  getLocationInfo(latitude, longitude) {
+    wx.request({
+      url: `${app.globalData.apiBaseUrl}/api/v1/map/reverse-geocoding`,
+      method: 'POST',
+      data: {
+        latitude,
+        longitude
+      },
+      success: (res) => {
+        if (res.data.code === 0) {
+          this.setData({
+            location: {
+              ...this.data.location,
+              address: res.data.data.address
+            }
+          })
+        }
+      }
+    })
+  },
+
+  chooseLocation() {
+    wx.chooseLocation({
+      success: (res) => {
+        this.setData({
+          location: {
+            latitude: res.latitude,
+            longitude: res.longitude,
+            address: res.address
+          }
+        })
+        this.loadRestaurants()
+      }
+    })
+  },
+
+  toggleTag(e) {
+    const tag = e.currentTarget.dataset.tag
+    const selectedTags = [...this.data.selectedTags]
+    const index = selectedTags.indexOf(tag)
+    
+    if (index === -1) {
+      selectedTags.push(tag)
+    } else {
+      selectedTags.splice(index, 1)
+    }
+    
+    this.setData({ selectedTags })
+    this.loadRestaurants()
+  },
+
+  updateMinPrice(e) {
+    const minPrice = e.detail.value
+    if (minPrice >= this.data.priceRange[1]) return
+    
+    this.setData({
+      priceRange: [minPrice, this.data.priceRange[1]]
+    })
+    this.loadRestaurants()
+  },
+
+  updateMaxPrice(e) {
+    const maxPrice = e.detail.value
+    if (maxPrice <= this.data.priceRange[0]) return
+    
+    this.setData({
+      priceRange: [this.data.priceRange[0], maxPrice]
+    })
+    this.loadRestaurants()
+  },
+
+  loadRestaurants() {
+    this.setData({ loading: true })
+    
+    wx.request({
+      url: `${app.globalData.apiBaseUrl}/api/v1/restaurants/recommend`,
+      method: 'POST',
+      data: {
+        latitude: this.data.location.latitude,
+        longitude: this.data.location.longitude,
+        tags: this.data.selectedTags,
+        minPrice: this.data.priceRange[0],
+        maxPrice: this.data.priceRange[1]
+      },
+      success: (res) => {
+        if (res.data.code === 0) {
+          this.setData({
+            restaurants: res.data.data,
+            currentIndex: 0,
+            loading: false
+          })
+        }
+      },
+      fail: () => {
+        this.setData({ loading: false })
+        wx.showToast({
+          title: '加载餐厅失败',
+          icon: 'none'
+        })
+      }
+    })
+  },
+
+  selectRestaurant(e) {
+    const index = e.currentTarget.dataset.index
+    this.setData({
+      currentIndex: index
+    })
+  },
+
+  dislikeRestaurant() {
+    if (this.data.currentIndex >= this.data.restaurants.length - 1) {
+      this.loadRestaurants()
+      return
+    }
+    
+    this.setData({
+      currentIndex: this.data.currentIndex + 1
+    })
+  },
+
+  likeRestaurant() {
+    const restaurant = this.data.restaurants[this.data.currentIndex]
+    this.setData({
+      selectedRestaurant: restaurant
+    })
+  },
+
+  goToMap() {
+    if (!this.data.selectedRestaurant) return
+    
+    wx.openLocation({
+      latitude: this.data.selectedRestaurant.location.latitude,
+      longitude: this.data.selectedRestaurant.location.longitude,
+      name: this.data.selectedRestaurant.name,
+      address: this.data.selectedRestaurant.address
+    })
+  },
+
+  shareResult() {
+    if (!this.data.selectedRestaurant) return
+    
+    wx.showShareMenu({
+      withShareTicket: true,
+      menus: ['shareAppMessage', 'shareTimeline']
+    })
+  },
+
+  onShareAppMessage() {
+    return {
+      title: `我决定去${this.data.selectedRestaurant.name}吃饭！`,
+      path: '/pages/index/index',
+      imageUrl: this.data.selectedRestaurant.image
+    }
+  }
+}) 

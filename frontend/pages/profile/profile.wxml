@@ -1,0 +1,55 @@
+<view class="container">
+  <!-- 用户信息 -->
+  <view class="user-info">
+    <image class="avatar" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+    <view class="user-detail">
+      <text class="nickname">{{userInfo.nickname}}</text>
+      <text class="join-time">加入时间：{{userInfo.joinTime}}</text>
+    </view>
+  </view>
+
+  <!-- 偏好设置 -->
+  <view class="preference-section">
+    <view class="section-title">我的偏好</view>
+    <view class="preference-list">
+      <view class="preference-item" wx:for="{{preferences}}" wx:key="id">
+        <text class="preference-name">{{item.name}}</text>
+        <switch checked="{{item.enabled}}" bindchange="togglePreference" data-id="{{item.id}}"></switch>
+      </view>
+    </view>
+  </view>
+
+  <!-- 禁忌设置 -->
+  <view class="dislike-section">
+    <view class="section-title">我的禁忌</view>
+    <view class="dislike-list">
+      <view class="dislike-item" wx:for="{{dislikes}}" wx:key="id">
+        <text class="dislike-name">{{item.name}}</text>
+        <switch checked="{{item.enabled}}" bindchange="toggleDislike" data-id="{{item.id}}"></switch>
+      </view>
+    </view>
+  </view>
+
+  <!-- 历史记录 -->
+  <view class="history-section">
+    <view class="section-title">历史记录</view>
+    <view class="history-list">
+      <view class="history-item" wx:for="{{history}}" wx:key="id" bindtap="viewHistoryDetail" data-id="{{item.id}}">
+        <view class="history-info">
+          <text class="restaurant-name">{{item.restaurantName}}</text>
+          <text class="decision-time">{{item.decisionTime}}</text>
+        </view>
+        <view class="history-detail">
+          <text class="decision-type">{{item.decisionType}}</text>
+          <text class="decision-score">得分：{{item.score}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-section">
+    <button class="action-button clear-history" bindtap="clearHistory">清空历史记录</button>
+    <button class="action-button logout" bindtap="logout">退出登录</button>
+  </view>
+</view> 
