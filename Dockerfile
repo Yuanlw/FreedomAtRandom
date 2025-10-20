@@ -11,6 +11,7 @@ ENV DATABASE_URL=postgresql://user:password@db:5432/freedomatrandom
 ENV SECRET_KEY=your-secret-key-here
 ENV ALGORITHM=HS256
 ENV ACCESS_TOKEN_EXPIRE_MINUTES=30
+ENV PYTHONPATH=/app/backend
 
 # 安装系统依赖
 RUN apt-get update \
@@ -34,4 +35,4 @@ RUN chown -R appuser:appuser /app
 USER appuser
 
 # 启动应用
-CMD ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

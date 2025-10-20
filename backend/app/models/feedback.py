@@ -1,23 +1,25 @@
-from app import db
 from datetime import datetime
+from sqlalchemy import Column, Integer, String, Float, Text, DateTime, ForeignKey
+from sqlalchemy.orm import relationship
+from app.database import Base
 
-class Feedback(db.Model):
+class Feedback(Base):
     __tablename__ = 'feedbacks'
     
-    id = db.Column(db.Integer, primary_key=True)
-    user_id = db.Column(db.Integer, db.ForeignKey('users.id', ondelete='CASCADE'), nullable=False)
-    restaurant_id = db.Column(db.Integer, db.ForeignKey('restaurants.id', ondelete='SET NULL'))
-    cuisine_type = db.Column(db.String(50))
-    rating = db.Column(db.Float, nullable=False)
-    price_rating = db.Column(db.Integer)
-    service_rating = db.Column(db.Integer)
-    environment_rating = db.Column(db.Integer)
-    comment = db.Column(db.Text)
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey('users.id', ondelete='CASCADE'), nullable=False)
+    restaurant_id = Column(Integer, ForeignKey('restaurants.id', ondelete='SET NULL'))
+    cuisine_type = Column(String(50))
+    rating = Column(Float, nullable=False)
+    price_rating = Column(Integer)
+    service_rating = Column(Integer)
+    environment_rating = Column(Integer)
+    comment = Column(Text)
+    created_at = Column(DateTime, default=datetime.utcnow)
     
     # 关系
-    user = db.relationship('User', backref=db.backref('feedbacks', lazy=True))
-    restaurant = db.relationship('Restaurant', backref=db.backref('feedbacks', lazy=True))
+    user = relationship('User', backref='feedbacks')
+    restaurant = relationship('Restaurant', backref='feedbacks')
     
     def __repr__(self):
         return f'<Feedback {self.id} from User {self.user_id} for Restaurant {self.restaurant_id}>' 

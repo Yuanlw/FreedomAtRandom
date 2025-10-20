@@ -5,6 +5,7 @@ from app.database import Base
 
 class DecisionRoom(Base):
     __tablename__ = 'decision_rooms'
+    __table_args__ = {'extend_existing': True}
     
     id = Column(Integer, primary_key=True, index=True)
     room_code = Column(String, unique=True, index=True, nullable=False)  # 房间码
@@ -24,6 +25,7 @@ class DecisionRoom(Base):
 
 class RoomParticipant(Base):
     __tablename__ = 'room_participants'
+    __table_args__ = {'extend_existing': True}
     
     id = Column(Integer, primary_key=True, index=True)
     room_id = Column(Integer, ForeignKey('decision_rooms.id'), nullable=False)
@@ -41,6 +43,7 @@ class RoomParticipant(Base):
 
 class RoomVote(Base):
     __tablename__ = 'room_votes'
+    __table_args__ = {'extend_existing': True}
     
     id = Column(Integer, primary_key=True, index=True)
     room_id = Column(Integer, ForeignKey('decision_rooms.id'), nullable=False)

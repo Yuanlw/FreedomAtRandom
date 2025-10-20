@@ -38,17 +38,21 @@ Page({
     if (this.data.retryCount >= this.data.maxRetries) {
       wx.showModal({
         title: '提示',
-        content: '无法获取位置信息，将使用默认位置',
+        content: '无法获取位置信息，将使用默认城市北京',
         showCancel: false,
         success: () => {
           this.setData({
             location: {
               latitude: 39.9042,  // 默认北京位置
-              longitude: 116.4074
+              longitude: 116.4074,
+              address: '北京市'
             }
           })
-          this.getLocationInfo(39.9042, 116.4074)
-          this.getWeatherInfo(39.9042, 116.4074)
+          // 延迟一小段时间确保位置信息已设置
+          setTimeout(() => {
+            this.getLocationInfo(39.9042, 116.4074)
+            this.getWeatherInfo(39.9042, 116.4074)
+          }, 100)
         }
       })
       return
@@ -56,6 +60,7 @@ Page({
 
     wx.getLocation({
       type: 'gcj02',
+      isHighAccuracy: true,
       success: (res) => {
         this.setData({
           location: {
@@ -64,8 +69,11 @@ Page({
           },
           retryCount: 0  // 重置重试计数
         })
-        this.getLocationInfo(res.latitude, res.longitude)
-        this.getWeatherInfo(res.latitude, res.longitude)
+        // 延迟一小段时间确保位置信息已设置
+        setTimeout(() => {
+          this.getLocationInfo(res.latitude, res.longitude)
+          this.getWeatherInfo(res.latitude, res.longitude)
+        }, 100)
       },
       fail: (err) => {
         console.error('获取位置失败:', err)
@@ -73,7 +81,7 @@ Page({
         
         // 显示重试提示
         wx.showToast({
-          title: `获取位置失败，${this.data.maxRetries - this.data.retryCount}次后使用默认位置`,
+          title: `获取位置失败，${this.data.maxRetries - this.data.retryCount}次后使用默认城市北京`,
           icon: 'none',
           duration: 2000
         })
@@ -109,7 +117,7 @@ Page({
         this.setData({
           location: {
             ...this.data.location,
-            address: '未知位置'
+            address: '北京市'
           }
         })
       }

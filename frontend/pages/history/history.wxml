@@ -1,0 +1,31 @@
+<view class="container">
+  <view class="history-list">
+    <view class="history-item" wx:for="{{historyList}}" wx:key="id" bindtap="viewHistoryDetail" data-id="{{item.id}}">
+      <view class="history-header">
+        <text class="restaurant-name">{{item.restaurantName}}</text>
+        <text class="decision-time">{{item.decisionTime}}</text>
+      </view>
+      <view class="history-content">
+        <image class="restaurant-image" src="{{item.restaurantImage}}" mode="aspectFill"></image>
+        <view class="history-details">
+          <view class="detail-row">
+            <text class="label">类型:</text>
+            <text class="value">{{item.decisionType}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="label">得分:</text>
+            <text class="value">{{item.score}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="label">位置:</text>
+            <text class="value">{{item.distance}}km</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="empty-history" wx:if="{{historyList.length === 0}}">
+      <image class="empty-icon" src="/assets/icons/history-empty.png" mode="aspectFit"></image>
+      <text class="empty-text">暂无历史记录</text>
+    </view>
+  </view>
+</view>

@@ -6,7 +6,7 @@
       <text class="location-text">{{location ? location.address || '正在获取位置...' : '请选择位置'}}</text>
     </view>
     <view class="weather-info" wx:if="{{weather}}">
-      <text>{{weather.text}} {{weather.temperature}}°C</text>
+      <text>{{weather.weather}} {{weather.temperature}}°C</text>
     </view>
   </view>
 
@@ -33,5 +33,4 @@
     <view class="dot"></view>
     <view class="dot"></view>
   </view>
-</view> 
 </view> 

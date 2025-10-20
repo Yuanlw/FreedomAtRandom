@@ -8,7 +8,8 @@ user_preferences = Table(
     'user_preferences',
     Base.metadata,
     Column('user_id', Integer, ForeignKey('users.id'), primary_key=True),
-    Column('preference_id', Integer, ForeignKey('preferences.id'), primary_key=True)
+    Column('preference_id', Integer, ForeignKey('preferences.id'), primary_key=True),
+    extend_existing=True
 )
 
 # 用户不喜欢关联表
@@ -16,11 +17,13 @@ user_dislikes = Table(
     'user_dislikes',
     Base.metadata,
     Column('user_id', Integer, ForeignKey('users.id'), primary_key=True),
-    Column('dislike_id', Integer, ForeignKey('dislikes.id'), primary_key=True)
+    Column('dislike_id', Integer, ForeignKey('dislikes.id'), primary_key=True),
+    extend_existing=True
 )
 
 class User(Base):
     __tablename__ = 'users'
+    __table_args__ = {'extend_existing': True}
     
     id = Column(Integer, primary_key=True, index=True)
     username = Column(String, unique=True, index=True)
@@ -32,7 +35,7 @@ class User(Base):
     
     # User preferences and restrictions
     preferences = relationship("Preference", secondary=user_preferences, back_populates="users")
-    dislikes = relationship("Dislike", secondary=user_dislikes, back_populates="users")
+    dislikes = relationship("Dislike", secondary=user_dislikes, back_populates="user")
     
     # Location preferences
     preferred_locations = Column(JSON, default=list)
@@ -46,6 +49,7 @@ class User(Base):
 
 class DecisionHistory(Base):
     __tablename__ = "decision_history"
+    __table_args__ = {'extend_existing': True}
     
     id = Column(Integer, primary_key=True, index=True)
     user_id = Column(Integer, ForeignKey("users.id"))

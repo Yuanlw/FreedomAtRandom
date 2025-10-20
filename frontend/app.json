@@ -2,7 +2,7 @@
   "pages": [
     "pages/index/index",
     "pages/decision/decision",
-    "pages/room/room",
+    "pages/room/create",
     "pages/profile/profile",
     "pages/history/history",
     "pages/preference/preference"

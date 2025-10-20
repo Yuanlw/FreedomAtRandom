@@ -22,7 +22,7 @@ Page({
     
     // 获取用户信息
     wx.request({
-      url: `${app.globalData.baseUrl}/api/user/profile`,
+      url: `${app.globalData.apiBaseUrl}/api/user/profile`,
       method: 'GET',
       header: {
         'Authorization': `Bearer ${wx.getStorageSync('token')}`
@@ -100,7 +100,7 @@ Page({
       success: (res) => {
         if (res.confirm) {
           wx.request({
-            url: `${app.globalData.baseUrl}/api/user/history/clear`,
+            url: `${app.globalData.apiBaseUrl}/api/user/history/clear`,
             method: 'POST',
             header: {
               'Authorization': `Bearer ${wx.getStorageSync('token')}`

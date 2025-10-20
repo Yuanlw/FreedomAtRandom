@@ -1,238 +1,131 @@
-from flask import Blueprint, jsonify, request
-from flask_jwt_extended import jwt_required, get_jwt_identity
-from app.models.user import User
-from app.models.preference import Preference, Dislike
-from app import db
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.orm import Session
+from typing import List
+from app.models.user import User, Preference, Dislike
+from app.schemas.user import PreferenceCreate, PreferenceUpdate, DislikeCreate
+from app.database import get_db
+from app.core.security import get_current_user
 
-bp = Blueprint('preference', __name__, url_prefix='/api/user/preferences')
+router = APIRouter(prefix="/user")
 
-@bp.route('', methods=['GET'])
-@jwt_required()
-def get_preferences():
-    """获取用户偏好列表"""
-    current_user_id = get_jwt_identity()
+@router.get("/preferences")
+async def get_user_preferences(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """获取用户偏好设置"""
+    preferences = db.query(Preference).filter(
+        Preference.user_id == current_user.id
+    ).all()
     
-    preferences = Preference.query.filter_by(user_id=current_user_id).all()
+    dislikes = db.query(Dislike).filter(
+        Dislike.user_id == current_user.id
+    ).all()
     
-    return jsonify([{
-        'id': pref.id,
-        'name': pref.name,
-        'weight': pref.weight,
-        'description': pref.description,
-        'enabled': pref.enabled
-    } for pref in preferences])
+    return {
+        "preferences": preferences,
+        "dislikes": dislikes
+    }
 
-@bp.route('', methods=['POST'])
-@jwt_required()
-def create_preference():
+@router.post("/preferences")
+async def create_preference(
+    preference: PreferenceCreate,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
     """创建用户偏好"""
-    current_user_id = get_jwt_identity()
-    data = request.get_json()
+    db_preference = Preference(
+        name=preference.name,
+        weight=preference.weight,
+        user_id=current_user.id
+    )
     
-    try:
-        preference = Preference(
-            user_id=current_user_id,
-            name=data['name'],
-            weight=data.get('weight', 3),
-            description=data.get('description', ''),
-            enabled=data.get('enabled', True)
-        )
-        db.session.add(preference)
-        db.session.commit()
-        
-        return jsonify({
-            'id': preference.id,
-            'name': preference.name,
-            'weight': preference.weight,
-            'description': preference.description,
-            'enabled': preference.enabled
-        }), 201
-    except Exception as e:
-        db.session.rollback()
-        return jsonify({'error': '创建偏好失败'}), 500
+    db.add(db_preference)
+    db.commit()
+    db.refresh(db_preference)
+    
+    return db_preference
 
-@bp.route('/<int:preference_id>', methods=['GET'])
-@jwt_required()
-def get_preference(preference_id):
-    """获取偏好详情"""
-    current_user_id = get_jwt_identity()
-    
-    preference = Preference.query.filter_by(
-        id=preference_id,
-        user_id=current_user_id
-    ).first_or_404()
-    
-    return jsonify({
-        'id': preference.id,
-        'name': preference.name,
-        'weight': preference.weight,
-        'description': preference.description,
-        'enabled': preference.enabled
-    })
-
-@bp.route('/<int:preference_id>', methods=['PUT'])
-@jwt_required()
-def update_preference(preference_id):
+@router.put("/preferences/{preference_id}")
+async def update_preference(
+    preference_id: int,
+    preference: PreferenceUpdate,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
     """更新用户偏好"""
-    current_user_id = get_jwt_identity()
-    data = request.get_json()
+    db_preference = db.query(Preference).filter(
+        Preference.id == preference_id,
+        Preference.user_id == current_user.id
+    ).first()
     
-    preference = Preference.query.filter_by(
-        id=preference_id,
-        user_id=current_user_id
-    ).first_or_404()
+    if not db_preference:
+        raise HTTPException(status_code=404, detail="Preference not found")
     
-    try:
-        preference.name = data.get('name', preference.name)
-        preference.weight = data.get('weight', preference.weight)
-        preference.description = data.get('description', preference.description)
-        preference.enabled = data.get('enabled', preference.enabled)
-        
-        db.session.commit()
-        
-        return jsonify({
-            'id': preference.id,
-            'name': preference.name,
-            'weight': preference.weight,
-            'description': preference.description,
-            'enabled': preference.enabled
-        })
-    except Exception as e:
-        db.session.rollback()
-        return jsonify({'error': '更新偏好失败'}), 500
+    if preference.name is not None:
+        db_preference.name = preference.name
+    if preference.weight is not None:
+        db_preference.weight = preference.weight
+    
+    db.commit()
+    db.refresh(db_preference)
+    
+    return db_preference
 
-@bp.route('/<int:preference_id>', methods=['DELETE'])
-@jwt_required()
-def delete_preference(preference_id):
+@router.delete("/preferences/{preference_id}")
+async def delete_preference(
+    preference_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
     """删除用户偏好"""
-    current_user_id = get_jwt_identity()
+    db_preference = db.query(Preference).filter(
+        Preference.id == preference_id,
+        Preference.user_id == current_user.id
+    ).first()
     
-    preference = Preference.query.filter_by(
-        id=preference_id,
-        user_id=current_user_id
-    ).first_or_404()
+    if not db_preference:
+        raise HTTPException(status_code=404, detail="Preference not found")
     
-    try:
-        db.session.delete(preference)
-        db.session.commit()
-        return jsonify({'message': '偏好已删除'}), 200
-    except Exception as e:
-        db.session.rollback()
-        return jsonify({'error': '删除偏好失败'}), 500
+    db.delete(db_preference)
+    db.commit()
+    
+    return {"message": "Preference deleted successfully"}
 
-# 禁忌管理 API
-dislike_bp = Blueprint('dislike', __name__, url_prefix='/api/user/dislikes')
+@router.post("/dislikes")
+async def create_dislike(
+    dislike: DislikeCreate,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """创建用户不喜欢的项目"""
+    db_dislike = Dislike(
+        name=dislike.name,
+        user_id=current_user.id
+    )
+    
+    db.add(db_dislike)
+    db.commit()
+    db.refresh(db_dislike)
+    
+    return db_dislike
 
-@dislike_bp.route('', methods=['GET'])
-@jwt_required()
-def get_dislikes():
-    """获取用户禁忌列表"""
-    current_user_id = get_jwt_identity()
+@router.delete("/dislikes/{dislike_id}")
+async def delete_dislike(
+    dislike_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """删除用户不喜欢的项目"""
+    db_dislike = db.query(Dislike).filter(
+        Dislike.id == dislike_id,
+        Dislike.user_id == current_user.id
+    ).first()
     
-    dislikes = Dislike.query.filter_by(user_id=current_user_id).all()
+    if not db_dislike:
+        raise HTTPException(status_code=404, detail="Dislike not found")
     
-    return jsonify([{
-        'id': dislike.id,
-        'name': dislike.name,
-        'weight': dislike.weight,
-        'description': dislike.description,
-        'enabled': dislike.enabled
-    } for dislike in dislikes])
-
-@dislike_bp.route('', methods=['POST'])
-@jwt_required()
-def create_dislike():
-    """创建用户禁忌"""
-    current_user_id = get_jwt_identity()
-    data = request.get_json()
+    db.delete(db_dislike)
+    db.commit()
     
-    try:
-        dislike = Dislike(
-            user_id=current_user_id,
-            name=data['name'],
-            weight=data.get('weight', 3),
-            description=data.get('description', ''),
-            enabled=data.get('enabled', True)
-        )
-        db.session.add(dislike)
-        db.session.commit()
-        
-        return jsonify({
-            'id': dislike.id,
-            'name': dislike.name,
-            'weight': dislike.weight,
-            'description': dislike.description,
-            'enabled': dislike.enabled
-        }), 201
-    except Exception as e:
-        db.session.rollback()
-        return jsonify({'error': '创建禁忌失败'}), 500
-
-@dislike_bp.route('/<int:dislike_id>', methods=['GET'])
-@jwt_required()
-def get_dislike(dislike_id):
-    """获取禁忌详情"""
-    current_user_id = get_jwt_identity()
-    
-    dislike = Dislike.query.filter_by(
-        id=dislike_id,
-        user_id=current_user_id
-    ).first_or_404()
-    
-    return jsonify({
-        'id': dislike.id,
-        'name': dislike.name,
-        'weight': dislike.weight,
-        'description': dislike.description,
-        'enabled': dislike.enabled
-    })
-
-@dislike_bp.route('/<int:dislike_id>', methods=['PUT'])
-@jwt_required()
-def update_dislike(dislike_id):
-    """更新用户禁忌"""
-    current_user_id = get_jwt_identity()
-    data = request.get_json()
-    
-    dislike = Dislike.query.filter_by(
-        id=dislike_id,
-        user_id=current_user_id
-    ).first_or_404()
-    
-    try:
-        dislike.name = data.get('name', dislike.name)
-        dislike.weight = data.get('weight', dislike.weight)
-        dislike.description = data.get('description', dislike.description)
-        dislike.enabled = data.get('enabled', dislike.enabled)
-        
-        db.session.commit()
-        
-        return jsonify({
-            'id': dislike.id,
-            'name': dislike.name,
-            'weight': dislike.weight,
-            'description': dislike.description,
-            'enabled': dislike.enabled
-        })
-    except Exception as e:
-        db.session.rollback()
-        return jsonify({'error': '更新禁忌失败'}), 500
-
-@dislike_bp.route('/<int:dislike_id>', methods=['DELETE'])
-@jwt_required()
-def delete_dislike(dislike_id):
-    """删除用户禁忌"""
-    current_user_id = get_jwt_identity()
-    
-    dislike = Dislike.query.filter_by(
-        id=dislike_id,
-        user_id=current_user_id
-    ).first_or_404()
-    
-    try:
-        db.session.delete(dislike)
-        db.session.commit()
-        return jsonify({'message': '禁忌已删除'}), 200
-    except Exception as e:
-        db.session.rollback()
-        return jsonify({'error': '删除禁忌失败'}), 500 
+    return {"message": "Dislike deleted successfully"} 

@@ -2,10 +2,10 @@ from datetime import datetime
 from app.database import Base
 from sqlalchemy import Column, Integer, String, DateTime, ForeignKey
 from sqlalchemy.orm import relationship
-from app.models.associations import history_preferences
 
 class History(Base):
     __tablename__ = 'histories'
+    __table_args__ = {'extend_existing': True}
     
     id = Column(Integer, primary_key=True)
     user_id = Column(Integer, ForeignKey('users.id', ondelete='CASCADE'), nullable=False)
@@ -17,7 +17,6 @@ class History(Base):
     # Relationships
     user = relationship('User', back_populates='histories')
     restaurant = relationship('Restaurant', back_populates='histories')
-    matched_preferences = relationship('Preference', secondary=history_preferences, back_populates='histories')
     
     def __repr__(self):
         return f'<History {self.id}: {self.user_id} - {self.restaurant_id}>'
@@ -30,4 +29,4 @@ class History(Base):
             'cuisine_type': self.cuisine_type,
             'created_at': self.created_at,
             'updated_at': self.updated_at
-        } 
+        }

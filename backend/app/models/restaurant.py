@@ -4,13 +4,13 @@ from app.database import Base
 
 class Restaurant(Base):
     __tablename__ = "restaurants"
-
     __table_args__ = (
         Index('idx_location', 'latitude', 'longitude'),
         Index('idx_rating', 'rating'),
         Index('idx_price', 'price_range'),
         Index('idx_cuisine_types', 'cuisine_types', postgresql_using='gin'),
-        Index('idx_tags', 'tags', postgresql_using='gin')
+        Index('idx_tags', 'tags', postgresql_using='gin'),
+        {'extend_existing': True}
     )
 
     id = Column(Integer, primary_key=True, index=True)
@@ -82,4 +82,4 @@ class Restaurant(Base):
         """获取所有餐厅"""
         # 这里应该实现数据库查询逻辑
         # 由于我们还没有完整的数据库设置，暂时返回空列表
-        return [] 
+        return []

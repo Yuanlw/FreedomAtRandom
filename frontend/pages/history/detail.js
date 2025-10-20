@@ -16,7 +16,7 @@ Page({
     this.setData({ loading: true })
     
     wx.request({
-      url: `${app.globalData.baseUrl}/api/user/history/${id}`,
+      url: `${app.globalData.apiBaseUrl}/api/user/history/${id}`,
       method: 'GET',
       header: {
         'Authorization': `Bearer ${wx.getStorageSync('token')}`

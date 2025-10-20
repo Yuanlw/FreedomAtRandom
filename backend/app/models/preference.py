@@ -1,78 +1,38 @@
+from sqlalchemy import Column, Integer, String, Float, ForeignKey, Table
+from sqlalchemy.orm import relationship
 from datetime import datetime
 from app.database import Base
-from sqlalchemy import Column, Integer, String, Boolean, DateTime, ForeignKey
-from sqlalchemy.orm import relationship, validates
-from app.models.associations import history_preferences
+
+# 用户偏好关联表
+user_preferences = Table(
+    'user_preferences',
+    Base.metadata,
+    Column('user_id', Integer, ForeignKey('users.id'), primary_key=True),
+    Column('preference_id', Integer, ForeignKey('preferences.id'), primary_key=True),
+    extend_existing=True
+)
 
 class Preference(Base):
     __tablename__ = 'preferences'
+    __table_args__ = {'extend_existing': True}
     
-    id = Column(Integer, primary_key=True)
-    user_id = Column(Integer, ForeignKey('users.id', ondelete='CASCADE'), nullable=False)
-    name = Column(String(50), nullable=False)
-    weight = Column(Integer, nullable=False)
-    description = Column(String(200))
-    enabled = Column(Boolean, default=True)
-    created_at = Column(DateTime, default=datetime.utcnow)
-    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey('users.id'))
+    name = Column(String, index=True)
+    weight = Column(Float, default=1.0)
+    created_at = Column(String, default=datetime.utcnow)
     
-    # Relationships
-    user = relationship('User', back_populates='preferences')
-    histories = relationship('History', secondary=history_preferences, back_populates='matched_preferences')
-    
-    @validates('weight')
-    def validate_weight(self, key, weight):
-        if not 1 <= weight <= 5:
-            raise ValueError("Weight must be between 1 and 5")
-        return weight
-    
-    def __repr__(self):
-        return f'<Preference {self.name}: {self.weight}>'
-        
-    def to_dict(self):
-        return {
-            'id': self.id,
-            'user_id': self.user_id,
-            'name': self.name,
-            'weight': self.weight,
-            'description': self.description,
-            'enabled': self.enabled,
-            'created_at': self.created_at,
-            'updated_at': self.updated_at
-        }
+    # 关系
+    users = relationship("User", secondary=user_preferences, back_populates="preferences")
 
 class Dislike(Base):
     __tablename__ = 'dislikes'
+    __table_args__ = {'extend_existing': True}
     
-    id = Column(Integer, primary_key=True)
-    user_id = Column(Integer, ForeignKey('users.id', ondelete='CASCADE'), nullable=False)
-    name = Column(String(50), nullable=False)
-    weight = Column(Integer, nullable=False)
-    description = Column(String(200))
-    enabled = Column(Boolean, default=True)
-    created_at = Column(DateTime, default=datetime.utcnow)
-    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey('users.id'))
+    name = Column(String, index=True)
+    created_at = Column(String, default=datetime.utcnow)
     
-    # Relationships
-    user = relationship('User', back_populates='dislikes')
-    
-    @validates('weight')
-    def validate_weight(self, key, weight):
-        if not 1 <= weight <= 5:
-            raise ValueError("Weight must be between 1 and 5")
-        return weight
-    
-    def __repr__(self):
-        return f'<Dislike {self.name}: {self.weight}>'
-        
-    def to_dict(self):
-        return {
-            'id': self.id,
-            'user_id': self.user_id,
-            'name': self.name,
-            'weight': self.weight,
-            'description': self.description,
-            'enabled': self.enabled,
-            'created_at': self.created_at,
-            'updated_at': self.updated_at
-        } 
+    # 关系
+    user = relationship("User", back_populates="dislikes")
