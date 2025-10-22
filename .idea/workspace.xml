@@ -4,32 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="46e45e75-f7a9-493e-a24f-983f1a58034c" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/backend/app/api/auth.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/core/auth.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/scripts/init_db.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.env.example" beforeDir="false" afterPath="$PROJECT_DIR$/.env.example" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/Dockerfile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/api/recommendations.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/api/recommendations.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/core/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/core/config.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/core/security.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/core/security.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/models/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/models/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/models/restaurant.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/models/restaurant.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/models/user.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/models/user.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/scripts/seed_restaurants.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/scripts/seed_restaurants.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/pages/index/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/pages/index/index.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/pages/profile/profile.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/pages/profile/profile.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/pages/random/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/pages/random/index.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/pages/room/create.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/pages/room/create.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/pages/room/detail.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/pages/room/detail.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/pages/room/result.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/pages/room/result.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/pages/smart/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/pages/smart/index.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
-    </list>
+    <list default="true" id="46e45e75-f7a9-493e-a24f-983f1a58034c" name="Changes" comment="feat(auth): 添加用户认证系统- 实现JWT令牌创建和验证功能&#10;- 添加登录API端点用于获取访问令牌- 创建认证依赖项用于保护API路由&#10;- 更新环境变量配置以支持JWT设置-修复数据库初始化脚本中的示例数据填充逻辑&#10;- 调整前端页面以使用实际用户ID而非硬编码值&#10;- 更新API文档和README中的部署说明- 移除过时的Flask依赖并优化后端结构&#10;- 修复多个前端API调用以适配新的响应数据结构- 调整Docker配置以正确设置Python路径和工作目录&#10;- 完善餐厅推荐API以支持数据库查询&#10;- 更新用户偏好和历史记录API端点- 优化位置和天气信息API调用方式- 改进房间创建和加入功能的用户认证&#10;- 修复投票和结果展示页面的数据处理逻辑- 调整推荐算法以使用新的数据模型&#10;- 更新地图反向地理编码API调用- 完善随机选择和智能推荐页面的数据加载逻辑&#10;- 修复个人资料页面的用户信息获取方式&#10;- 调整数据库种子脚本以适配新的模型结构" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -90,7 +65,7 @@
       <updated>1760942345396</updated>
       <workItem from="1760942346839" duration="5924000" />
       <workItem from="1760956856010" duration="11385000" />
-      <workItem from="1761051890900" duration="1380000" />
+      <workItem from="1761051890900" duration="2122000" />
     </task>
     <task id="LOCAL-00001" summary="MVP版本: 添加环境配置文件支持">
       <option name="closed" value="true" />
@@ -108,7 +83,15 @@
       <option name="project" value="LOCAL" />
       <updated>1760967600613</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="feat(auth): 添加用户认证系统- 实现JWT令牌创建和验证功能&#10;- 添加登录API端点用于获取访问令牌- 创建认证依赖项用于保护API路由&#10;- 更新环境变量配置以支持JWT设置-修复数据库初始化脚本中的示例数据填充逻辑&#10;- 调整前端页面以使用实际用户ID而非硬编码值&#10;- 更新API文档和README中的部署说明- 移除过时的Flask依赖并优化后端结构&#10;- 修复多个前端API调用以适配新的响应数据结构- 调整Docker配置以正确设置Python路径和工作目录&#10;- 完善餐厅推荐API以支持数据库查询&#10;- 更新用户偏好和历史记录API端点- 优化位置和天气信息API调用方式- 改进房间创建和加入功能的用户认证&#10;- 修复投票和结果展示页面的数据处理逻辑- 调整推荐算法以使用新的数据模型&#10;- 更新地图反向地理编码API调用- 完善随机选择和智能推荐页面的数据加载逻辑&#10;- 修复个人资料页面的用户信息获取方式&#10;- 调整数据库种子脚本以适配新的模型结构">
+      <option name="closed" value="true" />
+      <created>1761097939984</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1761097939984</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -128,6 +111,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="MVP版本: 添加环境配置文件支持" />
     <MESSAGE value="refactor(backend):重构用户偏好和历史记录模块- 移除Flask相关依赖，迁移到FastAPI框架&#10;- 更新数据库模型定义，使用SQLAlchemy ORM&#10;-重构偏好设置API端点，支持获取、创建、更新和删除操作&#10;- 简化不喜欢项目管理功能- 移除历史记录与偏好的关联关系&#10;- 更新配置文件结构，简化环境变量处理- 调整Docker配置以适应新的项目结构- 修复前端页面路由和API调用路径&#10;- 添加决策房间模型的表扩展支持&#10;- 更新反馈模型以兼容新的数据库结构- 调整首页位置获取逻辑和默认城市设置&#10;- 修改历史记录页面展示和交互逻辑" />
-    <option name="LAST_COMMIT_MESSAGE" value="refactor(backend):重构用户偏好和历史记录模块- 移除Flask相关依赖，迁移到FastAPI框架&#10;- 更新数据库模型定义，使用SQLAlchemy ORM&#10;-重构偏好设置API端点，支持获取、创建、更新和删除操作&#10;- 简化不喜欢项目管理功能- 移除历史记录与偏好的关联关系&#10;- 更新配置文件结构，简化环境变量处理- 调整Docker配置以适应新的项目结构- 修复前端页面路由和API调用路径&#10;- 添加决策房间模型的表扩展支持&#10;- 更新反馈模型以兼容新的数据库结构- 调整首页位置获取逻辑和默认城市设置&#10;- 修改历史记录页面展示和交互逻辑" />
+    <MESSAGE value="feat(auth): 添加用户认证系统- 实现JWT令牌创建和验证功能&#10;- 添加登录API端点用于获取访问令牌- 创建认证依赖项用于保护API路由&#10;- 更新环境变量配置以支持JWT设置-修复数据库初始化脚本中的示例数据填充逻辑&#10;- 调整前端页面以使用实际用户ID而非硬编码值&#10;- 更新API文档和README中的部署说明- 移除过时的Flask依赖并优化后端结构&#10;- 修复多个前端API调用以适配新的响应数据结构- 调整Docker配置以正确设置Python路径和工作目录&#10;- 完善餐厅推荐API以支持数据库查询&#10;- 更新用户偏好和历史记录API端点- 优化位置和天气信息API调用方式- 改进房间创建和加入功能的用户认证&#10;- 修复投票和结果展示页面的数据处理逻辑- 调整推荐算法以使用新的数据模型&#10;- 更新地图反向地理编码API调用- 完善随机选择和智能推荐页面的数据加载逻辑&#10;- 修复个人资料页面的用户信息获取方式&#10;- 调整数据库种子脚本以适配新的模型结构" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat(auth): 添加用户认证系统- 实现JWT令牌创建和验证功能&#10;- 添加登录API端点用于获取访问令牌- 创建认证依赖项用于保护API路由&#10;- 更新环境变量配置以支持JWT设置-修复数据库初始化脚本中的示例数据填充逻辑&#10;- 调整前端页面以使用实际用户ID而非硬编码值&#10;- 更新API文档和README中的部署说明- 移除过时的Flask依赖并优化后端结构&#10;- 修复多个前端API调用以适配新的响应数据结构- 调整Docker配置以正确设置Python路径和工作目录&#10;- 完善餐厅推荐API以支持数据库查询&#10;- 更新用户偏好和历史记录API端点- 优化位置和天气信息API调用方式- 改进房间创建和加入功能的用户认证&#10;- 修复投票和结果展示页面的数据处理逻辑- 调整推荐算法以使用新的数据模型&#10;- 更新地图反向地理编码API调用- 完善随机选择和智能推荐页面的数据加载逻辑&#10;- 修复个人资料页面的用户信息获取方式&#10;- 调整数据库种子脚本以适配新的模型结构" />
   </component>
 </project>
