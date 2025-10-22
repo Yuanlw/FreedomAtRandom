@@ -96,20 +96,17 @@ Page({
 
   getLocationInfo(latitude, longitude) {
     wx.request({
-      url: `${app.globalData.apiBaseUrl}/api/v1/map/reverse-geocoding`,
-      method: 'POST',
+      url: `${app.globalData.apiBaseUrl}/api/location`,
+      method: 'GET',
       data: { latitude, longitude },
       success: (res) => {
-        if (res.data.code === 0) {
-          this.setData({
-            location: {
-              ...this.data.location,
-              address: res.data.data.address
-            }
-          })
-        } else {
-          console.warn('获取地址信息失败:', res.data.message)
-        }
+        // 修复：移除对 res.data.code 的检查，直接处理数据
+        this.setData({
+          location: {
+            ...this.data.location,
+            address: res.data.address || res.data.formatted_address
+          }
+        })
       },
       fail: (err) => {
         console.error('获取地址失败:', err)
@@ -126,25 +123,14 @@ Page({
 
   getWeatherInfo(latitude, longitude) {
     wx.request({
-      url: `${app.globalData.apiBaseUrl}/api/v1/weather`,
-      method: 'POST',
+      url: `${app.globalData.apiBaseUrl}/api/weather`,
+      method: 'GET',
       data: { latitude, longitude },
       success: (res) => {
-        if (res.data.code === 0) {
-          this.setData({
-            weather: res.data.data
-          })
-        } else {
-          console.warn('获取天气信息失败:', res.data.message)
-          // 使用默认天气信息
-          this.setData({
-            weather: {
-              temperature: 20,
-              weather: '晴',
-              humidity: 50
-            }
-          })
-        }
+        // 修复：移除对 res.data.code 的检查，直接处理数据
+        this.setData({
+          weather: res.data
+        })
       },
       fail: (err) => {
         console.error('获取天气失败:', err)
@@ -152,7 +138,7 @@ Page({
         this.setData({
           weather: {
             temperature: 20,
-            weather: '晴',
+            weather_type: '晴', // 修复字段名
             humidity: 50
           }
         })

@@ -39,21 +39,20 @@ Page({
 
   getLocationInfo(latitude, longitude) {
     wx.request({
-      url: `${app.globalData.apiBaseUrl}/api/v1/map/reverse-geocoding`,
-      method: 'POST',
+      url: `${app.globalData.apiBaseUrl}/api/location`,
+      method: 'GET',
       data: {
         latitude,
         longitude
       },
       success: (res) => {
-        if (res.data.code === 0) {
-          this.setData({
-            location: {
-              ...this.data.location,
-              address: res.data.data.address
-            }
-          })
-        }
+        // 修复：移除对 res.data.code 的检查，直接处理数据
+        this.setData({
+          location: {
+            ...this.data.location,
+            address: res.data.address || res.data.formatted_address
+          }
+        })
       }
     })
   },
@@ -76,25 +75,30 @@ Page({
   loadRestaurants() {
     this.setData({ loading: true })
     
-    wx.request({
-      url: `${app.globalData.apiBaseUrl}/api/v1/restaurants/nearby`,
-      method: 'POST',
-      data: {
+    // 修复：构造正确的请求体数据
+    const requestData = {
+      location: {
         latitude: this.data.location.latitude,
-        longitude: this.data.location.longitude,
-        limit: 8
+        longitude: this.data.location.longitude
       },
+      limit: 8
+    }
+    
+    wx.request({
+      url: `${app.globalData.apiBaseUrl}/api/recommendations`,
+      method: 'POST',
+      data: requestData,
       success: (res) => {
-        if (res.data.code === 0) {
-          const restaurants = res.data.data.map((restaurant, index) => ({
-            ...restaurant,
-            angle: (360 / res.data.data.length) * index
-          }))
-          this.setData({
-            restaurants,
-            loading: false
-          })
-        }
+        // 修复：处理后端返回的推荐数据结构
+        const restaurants = res.data.map((recommendation, index) => ({
+          ...recommendation.restaurant,
+          score: recommendation.score,
+          angle: (360 / res.data.length) * index
+        }))
+        this.setData({
+          restaurants,
+          loading: false
+        })
       },
       fail: () => {
         this.setData({ loading: false })
@@ -166,4 +170,4 @@ Page({
       imageUrl: this.data.selectedRestaurant.image
     }
   }
-}) 
+})

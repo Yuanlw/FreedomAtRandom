@@ -60,7 +60,7 @@ Page({
       url: `${app.globalData.apiBaseUrl}/api/v1/rooms`,
       method: 'POST',
       data: {
-        created_by: 1, // 这里应该使用实际的用户ID
+        created_by: this.data.userInfo ? this.data.userInfo.id : null, // 使用实际的用户ID
         location: this.data.location
       },
       success: (res) => {

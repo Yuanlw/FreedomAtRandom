@@ -1,6 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.orm import Session
 from typing import List, Optional
 from app.models.restaurant import Restaurant
+from app.database import get_db
 from app.utils.recommendation_utils import (
     calculate_time_factor,
     calculate_price_match,
@@ -14,13 +16,13 @@ from app.schemas.recommendation import RecommendationRequest, RecommendationResp
 router = APIRouter()
 
 @router.post("/recommendations", response_model=List[RecommendationResponse])
-async def get_recommendations(request: RecommendationRequest):
+async def get_recommendations(request: RecommendationRequest, db: Session = Depends(get_db)):
     """
     获取餐厅推荐列表
     """
     try:
         # 获取所有餐厅
-        restaurants = await Restaurant.get_all()
+        restaurants = await Restaurant.get_all(db)
         
         # 计算每个餐厅的推荐分数
         scored_restaurants = []

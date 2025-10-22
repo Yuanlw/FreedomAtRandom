@@ -11,6 +11,7 @@ class Settings:
     
     # Google Maps API 配置
     GOOGLE_MAPS_API_KEY: Optional[str] = os.getenv("GOOGLE_MAPS_API_KEY")
+    MAP_API_URL: str = os.getenv("MAP_API_URL", "https://maps.googleapis.com/maps/api/geocode/json")
     
     # Redis 配置
     REDIS_URL: str = os.getenv("REDIS_URL", "redis://localhost:6379/0")

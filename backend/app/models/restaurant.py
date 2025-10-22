@@ -78,8 +78,6 @@ class Restaurant(Base):
         }
 
     @classmethod
-    async def get_all(cls):
+    async def get_all(cls, db):
         """获取所有餐厅"""
-        # 这里应该实现数据库查询逻辑
-        # 由于我们还没有完整的数据库设置，暂时返回空列表
-        return []
+        return db.query(cls).all()

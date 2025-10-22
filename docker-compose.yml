@@ -21,12 +21,12 @@ services:
       - SECRET_KEY=your-secret-key-here
       - ALGORITHM=HS256
       - ACCESS_TOKEN_EXPIRE_MINUTES=30
-      - PYTHONPATH=/app/backend
+      - PYTHONPATH=/app
     depends_on:
       - db
     volumes:
-      - .:/app
-    working_dir: /app/backend
+      - ./backend:/app/backend
+    working_dir: /app
 
 volumes:
   postgres_data:

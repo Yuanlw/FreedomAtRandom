@@ -22,7 +22,7 @@ Page({
     
     // 获取用户信息
     wx.request({
-      url: `${app.globalData.apiBaseUrl}/api/user/profile`,
+      url: `${app.globalData.apiBaseUrl}/api/user/preferences`,
       method: 'GET',
       header: {
         'Authorization': `Bearer ${wx.getStorageSync('token')}`
@@ -30,10 +30,8 @@ Page({
       success: (res) => {
         if (res.statusCode === 200) {
           this.setData({
-            userInfo: res.data.user,
-            preferences: res.data.preferences,
-            dislikes: res.data.dislikes,
-            history: res.data.history
+            preferences: res.data.preferences || res.data.data.preferences,
+            dislikes: res.data.dislikes || res.data.data.dislikes
           })
         } else {
           wx.showToast({

@@ -4,54 +4,31 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="46e45e75-f7a9-493e-a24f-983f1a58034c" name="Changes" comment="MVP版本: 添加环境配置文件支持">
-      <change afterPath="$PROJECT_DIR$/.idea/FreedomAtRandom.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/assets/icons/group.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/assets/icons/history-active.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/assets/icons/history-empty.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/assets/icons/history.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/assets/icons/home-active.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/assets/icons/home.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/assets/icons/location.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/assets/icons/profile-active.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/assets/icons/profile.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/assets/icons/random.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/assets/icons/settings.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/assets/icons/smart.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/pages/history/history.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/pages/history/history.wxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/pages/room/create.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/pages/room/create.wxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/pages/room/create.wxss" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/project.private.config.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+    <list default="true" id="46e45e75-f7a9-493e-a24f-983f1a58034c" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/backend/app/api/auth.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/app/core/auth.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/scripts/init_db.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.env.example" beforeDir="false" afterPath="$PROJECT_DIR$/.env.example" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/Dockerfile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/api/user/preference.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/api/user/preference.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/app/api/recommendations.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/api/recommendations.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/app/core/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/core/config.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/app/core/security.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/core/security.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/database.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/database.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/app/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/main.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/app/models/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/models/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/models/decision_room.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/models/decision_room.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/models/feedback.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/models/feedback.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/models/history.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/models/history.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/models/preference.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/models/preference.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/models/recommendation.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/models/recommendation.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/app/models/restaurant.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/models/restaurant.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/app/models/user.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/models/user.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/scripts/seed_restaurants.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/scripts/seed_restaurants.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/app.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/app.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/pages/history/detail.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/pages/history/detail.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/pages/index/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/pages/index/index.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/pages/index/index.wxml" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/pages/index/index.wxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/pages/index/index.wxss" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/pages/index/index.wxss" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/pages/profile/profile.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/pages/profile/profile.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/project.config.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/project.config.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/pages/random/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/pages/random/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/pages/room/create.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/pages/room/create.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/pages/room/detail.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/pages/room/detail.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/pages/room/result.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/pages/room/result.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/pages/smart/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/pages/smart/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -61,18 +38,18 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "Yuanlw"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;Yuanlw&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "git@github.com:Yuanlw/FreedomAtRandom.git",
-    "accountId": "b278dacb-cec6-450b-a725-9305ef6d4a0b"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;git@github.com:Yuanlw/FreedomAtRandom.git&quot;,
+    &quot;accountId&quot;: &quot;b278dacb-cec6-450b-a725-9305ef6d4a0b&quot;
   }
-}]]></component>
+}</component>
   <component name="ProjectColorInfo">{
   &quot;customColor&quot;: &quot;&quot;,
   &quot;associatedIndex&quot;: 0
@@ -112,7 +89,8 @@
       <option name="presentableId" value="Default" />
       <updated>1760942345396</updated>
       <workItem from="1760942346839" duration="5924000" />
-      <workItem from="1760956856010" duration="6206000" />
+      <workItem from="1760956856010" duration="11385000" />
+      <workItem from="1761051890900" duration="1380000" />
     </task>
     <task id="LOCAL-00001" summary="MVP版本: 添加环境配置文件支持">
       <option name="closed" value="true" />
@@ -122,7 +100,15 @@
       <option name="project" value="LOCAL" />
       <updated>1760944599578</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="refactor(backend):重构用户偏好和历史记录模块- 移除Flask相关依赖，迁移到FastAPI框架&#10;- 更新数据库模型定义，使用SQLAlchemy ORM&#10;-重构偏好设置API端点，支持获取、创建、更新和删除操作&#10;- 简化不喜欢项目管理功能- 移除历史记录与偏好的关联关系&#10;- 更新配置文件结构，简化环境变量处理- 调整Docker配置以适应新的项目结构- 修复前端页面路由和API调用路径&#10;- 添加决策房间模型的表扩展支持&#10;- 更新反馈模型以兼容新的数据库结构- 调整首页位置获取逻辑和默认城市设置&#10;- 修改历史记录页面展示和交互逻辑">
+      <option name="closed" value="true" />
+      <created>1760967600613</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1760967600613</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -141,6 +127,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="MVP版本: 添加环境配置文件支持" />
-    <option name="LAST_COMMIT_MESSAGE" value="MVP版本: 添加环境配置文件支持" />
+    <MESSAGE value="refactor(backend):重构用户偏好和历史记录模块- 移除Flask相关依赖，迁移到FastAPI框架&#10;- 更新数据库模型定义，使用SQLAlchemy ORM&#10;-重构偏好设置API端点，支持获取、创建、更新和删除操作&#10;- 简化不喜欢项目管理功能- 移除历史记录与偏好的关联关系&#10;- 更新配置文件结构，简化环境变量处理- 调整Docker配置以适应新的项目结构- 修复前端页面路由和API调用路径&#10;- 添加决策房间模型的表扩展支持&#10;- 更新反馈模型以兼容新的数据库结构- 调整首页位置获取逻辑和默认城市设置&#10;- 修改历史记录页面展示和交互逻辑" />
+    <option name="LAST_COMMIT_MESSAGE" value="refactor(backend):重构用户偏好和历史记录模块- 移除Flask相关依赖，迁移到FastAPI框架&#10;- 更新数据库模型定义，使用SQLAlchemy ORM&#10;-重构偏好设置API端点，支持获取、创建、更新和删除操作&#10;- 简化不喜欢项目管理功能- 移除历史记录与偏好的关联关系&#10;- 更新配置文件结构，简化环境变量处理- 调整Docker配置以适应新的项目结构- 修复前端页面路由和API调用路径&#10;- 添加决策房间模型的表扩展支持&#10;- 更新反馈模型以兼容新的数据库结构- 调整首页位置获取逻辑和默认城市设置&#10;- 修改历史记录页面展示和交互逻辑" />
   </component>
 </project>

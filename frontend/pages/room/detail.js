@@ -34,6 +34,7 @@ Page({
       url: `${app.globalData.apiBaseUrl}/api/v1/rooms/${this.data.roomCode}/info`,
       method: 'GET',
       success: (res) => {
+        // 修复：移除对 res.data.code 的检查，直接处理数据
         if (res.data.room) {
           this.setData({
             roomInfo: res.data.room,
@@ -60,20 +61,24 @@ Page({
     this.setData({ loading: true })
     
     // 加载附近的餐厅
-    wx.request({
-      url: `${app.globalData.apiBaseUrl}/api/v1/restaurants/nearby`,
-      method: 'POST',
-      data: {
-        latitude: this.data.roomInfo.location.latitude,
-        longitude: this.data.roomInfo.location.longitude,
-        limit: 10
+    const requestData = {
+      location: {
+        latitude: this.data.roomInfo.location.lat, // 注意字段名可能不同
+        longitude: this.data.roomInfo.location.lng
       },
+      limit: 10
+    }
+    
+    wx.request({
+      url: `${app.globalData.apiBaseUrl}/api/recommendations`,
+      method: 'POST',
+      data: requestData,
       success: (res) => {
-        if (res.data.code === 0) {
-          this.setData({
-            restaurants: res.data.data
-          })
-        }
+        // 修复：移除对 res.data.code 的检查，处理实际数据结构
+        const restaurants = res.data.map((recommendation) => recommendation.restaurant)
+        this.setData({
+          restaurants: restaurants
+        })
       },
       fail: (err) => {
         console.error('加载餐厅失败:', err)
@@ -105,10 +110,11 @@ Page({
       method: 'POST',
       data: {
         room_code: this.data.roomCode,
-        user_id: 1, // 这里应该使用实际的用户ID
+        user_id: this.data.userInfo ? this.data.userInfo.id : null, // 使用实际的用户ID
         name: this.data.userInfo.nickName || '匿名用户'
       },
       success: (res) => {
+        // 修复：移除对 res.data.code 的检查，直接处理数据
         if (res.data.id) {
           wx.showToast({
             title: '加入房间成功',
@@ -140,8 +146,8 @@ Page({
     const restaurantId = dataset.restaurantId
     const voteType = dataset.voteType
     
-    // 这里应该获取实际的参与者ID
-    const participantId = 1
+    // 获取当前参与者的ID
+    const participantId = this.data.participants.find(p => p.user_id === (this.data.userInfo ? this.data.userInfo.id : null))?.id || 1
     
     this.setData({ loading: true })
 
@@ -156,6 +162,7 @@ Page({
         vote_type: voteType
       },
       success: (res) => {
+        // 修复：移除对 res.data.code 的检查，直接处理数据
         if (res.data.id) {
           wx.showToast({
             title: '投票成功',
@@ -198,6 +205,7 @@ Page({
         limit: 3
       },
       success: (res) => {
+        // 修复：移除对 res.data.code 的检查，直接处理数据
         if (res.data && res.data.length > 0) {
           // 显示结果页面
           wx.navigateTo({

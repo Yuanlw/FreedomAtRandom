@@ -53,12 +53,12 @@ Page({
     const restaurant = this.data.recommendations.find(r => r.restaurant_id == dataset.restaurantId)
     
     if (restaurant) {
-      // 这里应该从全局数据或API获取餐厅的详细位置信息
+      // 从全局数据获取餐厅的详细位置信息
       wx.openLocation({
-        latitude: 39.9042, // 示例纬度
-        longitude: 116.4074, // 示例经度
+        latitude: restaurant.latitude || 39.9042,
+        longitude: restaurant.longitude || 116.4074,
         name: restaurant.restaurant_name,
-        address: '' // 餐厅地址
+        address: restaurant.address || ''
       })
     }
   },

@@ -62,26 +62,3 @@ class DecisionHistory(Base):
     
     def __repr__(self):
         return f"<DecisionHistory {self.id} for User {self.user_id}>"
-
-class Preference(Base):
-    __tablename__ = 'preferences'
-    
-    id = Column(Integer, primary_key=True, index=True)
-    cuisine_type = Column(String, unique=True)
-    weight = Column(Float, default=1.0)
-    created_at = Column(DateTime(timezone=True), server_default=func.now())
-    updated_at = Column(DateTime(timezone=True), onupdate=func.now())
-    
-    # 关系
-    users = relationship("User", secondary=user_preferences, back_populates="preferences")
-
-class Dislike(Base):
-    __tablename__ = 'dislikes'
-    
-    id = Column(Integer, primary_key=True, index=True)
-    cuisine_type = Column(String, unique=True)
-    created_at = Column(DateTime(timezone=True), server_default=func.now())
-    updated_at = Column(DateTime(timezone=True), onupdate=func.now())
-    
-    # 关系
-    users = relationship("User", secondary=user_dislikes, back_populates="dislikes") 
